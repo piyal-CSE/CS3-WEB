@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CE³S Lab - Circular Economy, Energy & Environmental Sustainability</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F4E4BC;
+      --navy: #0A1628;
+      --navy-light: #1A2942;
+      --slate: #64748B;
+      --cream: #FDFBF7;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+    
+    a { text-decoration: none; color: inherit; }
+    
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    
+    /* Header */
+    .header {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    .logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    
+    .logo-text {
+      color: var(--white);
+    }
+    
+    .logo-text h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+    
+    .logo-text span {
+      font-size: 0.7rem;
+      color: var(--slate);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 4px;
+    }
+    
+    .nav-link {
+      padding: 10px 16px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    
+    .nav-link:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .nav-link.active {
+      color: var(--gold);
+      background: rgba(212,175,55,0.15);
+    }
+    
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 8px;
+    }
+    
+    /* Hero */
+    .hero {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 80%;
+      height: 200%;
+      background: radial-gradient(ellipse at center, rgba(212,175,55,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      max-width: 800px;
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212,175,55,0.15);
+      border: 1px solid rgba(212,175,55,0.3);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    
+    .hero h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--slate);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    
+    .stat-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--slate);
+      margin-top: 4px;
+    }
+    
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+    
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    
+    /* Hero Card */
+    .hero-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+    }
+    
+    .hero-card-top {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--navy);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .hero-card-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .hero-card-title {
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+    
+    .hero-card-bio {
+      font-size: 0.9rem;
+      color: var(--slate);
+      line-height: 1.7;
+    }
+    
+    /* Sections */
+    .section {
+      padding: 80px 0;
+    }
+    
+    .section-alt {
+      background: var(--white);
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    
+    .section-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    
+    .section-header p {
+      font-size: 1rem;
+      color: var(--slate);
+    }
+    
+    /* Pages */
+    .page { display: none; }
+    .page.active { display: block; }
+    
+    /* Research */
+    .research-intro {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    
+    .research-text p {
+      font-size: 1rem;
+      color: var(--slate);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    
+    .research-areas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .area-tag {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    
+    .accordion-item {
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .accordion-item:last-child {
+      border-bottom: none;
+    }
+    
+    .accordion-head {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    
+    .accordion-head:hover {
+      background: var(--cream);
+    }
+    
+    .accordion-head h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .accordion-head h3::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    
+    .accordion-icon {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.3s;
+    }
+    
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+    
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s;
+    }
+    
+    .accordion-item.open .accordion-body {
+      max-height: 800px;
+    }
+    
+    .accordion-content {
+      padding: 0 24px 24px;
+    }
+    
+    .accordion-content p {
+      font-size: 0.95rem;
+      color: var(--slate);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    
+    .project-card {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.2s;
+    }
+    
+    .project-card:hover {
+      background: var(--gold-light);
+    }
+    
+    .project-card h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    
+    .project-card p {
+      font-size: 0.85rem;
+      color: var(--slate);
+      margin: 0;
+      line-height: 1.5;
+    }
+    
+    /* Publications */
+    .pub-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    
+    .pub-tab {
+      padding: 10px 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .pub-tab:hover, .pub-tab.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+    
+    .pub-tab .count {
+      background: var(--navy);
+      color: var(--white);
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      margin-left: 8px;
+    }
+    
+    .pub-tab.active .count {
+      background: var(--navy);
+    }
+    
+    .sort-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    
+    .sort-btn {
+      padding: 8px 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .sort-btn:hover, .sort-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+    
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .pub-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: all 0.2s;
+    }
+    
+    .pub-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 20px rgba(212,175,55,0.15);
+    }
+    
+    .pub-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    
+    .pub-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    
+    .pub-cite {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      height: fit-content;
+    }
+    
+    .pub-authors {
+      font-size: 0.85rem;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+    
+    .pub-journal {
+      font-size: 0.85rem;
+      color: var(--navy);
+      font-weight: 500;
+    }
+    
+    .pub-meta {
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+    
+    .pub-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    
+    .pub-tag {
+      background: var(--cream);
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      color: var(--slate);
+    }
+    
+    .pub-doi {
+      margin-top: 10px;
+    }
+    
+    .pub-doi a {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    
+    .pub-doi a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Collaborators */
+    .collab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    
+    .collab-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    
+    .collab-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+      border-color: var(--gold);
+    }
+    
+    .collab-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--navy);
+      overflow: hidden;
+      border: 4px solid var(--cream);
+    }
+    
+    .collab-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .collab-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .collab-title {
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+    
+    .collab-inst {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin: 6px 0;
+    }
+    
+    .collab-email {
+      font-size: 0.8rem;
+      color: var(--slate);
+    }
+    
+    .collab-interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    
+    .collab-interest {
+      background: var(--cream);
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      color: var(--slate);
+    }
+    
+    .collab-count {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,22,40,0.7);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 40px 20px;
+    }
+    
+    .modal.active {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      position: relative;
+      margin: auto;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      background: var(--cream);
+      border: none;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: all 0.2s;
+    }
+    
+    .modal-close:hover {
+      background: var(--gold);
+    }
+    
+    .modal-head {
+      background: var(--navy);
+      padding: 32px;
+      border-radius: 20px 20px 0 0;
+      text-align: center;
+    }
+    
+    .modal-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--navy);
+      overflow: hidden;
+      border: 4px solid rgba(255,255,255,0.2);
+    }
+    
+    .modal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .modal-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    
+    .modal-title {
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+    
+    .modal-inst {
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+    
+    .modal-body {
+      padding: 32px;
+    }
+    
+    .modal-section {
+      margin-bottom: 24px;
+    }
+    
+    .modal-section:last-child {
+      margin-bottom: 0;
+    }
+    
+    .modal-section h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+    
+    .modal-section p {
+      font-size: 0.95rem;
+      color: var(--slate);
+      line-height: 1.7;
+    }
+    
+    .modal-interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .modal-interest {
+      background: var(--cream);
+      padding: 8px 14px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+    }
+    
+    /* Team */
+    .team-leader-card {
+      background: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 40px;
+    }
+    
+    .team-leader-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    
+    .team-leader-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 3.5rem;
+      font-weight: 600;
+      color: var(--navy);
+      overflow: hidden;
+    }
+    
+    .team-leader-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .team-leader-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .team-leader-title {
+      font-size: 0.95rem;
+      color: var(--slate);
+      margin-bottom: 12px;
+    }
+    
+    .team-leader-bio {
+      font-size: 0.95rem;
+      color: var(--slate);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    
+    .team-stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    
+    .team-stat {
+      text-align: center;
+    }
+    
+    .team-stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    
+    .team-stat-label {
+      font-size: 0.75rem;
+      color: var(--slate);
+    }
+    
+    .team-interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .team-interest {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    
+    .info-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--navy);
+    }
+    
+    .info-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .info-item:last-child {
+      border-bottom: none;
+    }
+    
+    .info-item-title {
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    
+    .info-item-sub {
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+    
+    .info-item-date {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    
+    .reviewer-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+    
+    .reviewer-tag {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    
+    .reviewer-tag:hover {
+      border-color: var(--gold);
+      background: var(--gold-light);
+    }
+    
+    /* Social Links */
+    .social-links {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+    
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--navy);
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    
+    .social-link:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+    
+    .social-link.disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    
+    /* Team Members Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    
+    .team-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+      border-color: var(--gold);
+    }
+    
+    .team-card.leader {
+      border: 2px solid var(--gold);
+    }
+    
+    .team-card-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--navy);
+      overflow: hidden;
+      border: 4px solid var(--cream);
+    }
+    
+    .team-card-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .team-card-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .team-card-title {
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+    
+    .team-card-inst {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin: 6px 0 12px;
+    }
+    
+    .team-card-interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    
+    .team-card-interest {
+      background: var(--cream);
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      color: var(--slate);
+    }
+    
+    /* Awards */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    
+    .award-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    
+    .award-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    
+    .award-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .award-desc {
+      font-size: 0.9rem;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+    
+    .award-year {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 48px;
+    }
+    
+    .contact-info h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+    
+    .contact-info > p {
+      font-size: 0.95rem;
+      color: var(--slate);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    
+    .contact-list {
+      list-style: none;
+    }
+    
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .contact-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--cream);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    
+    .contact-form {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      background: var(--cream);
+    }
+    
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+    }
+    
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .form-submit:hover {
+      background: var(--gold-light);
+    }
+    
+    .form-success {
+      text-align: center;
+      padding: 40px;
+    }
+    
+    .form-success h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    
+    .form-success p {
+      color: var(--slate);
+    }
+    
+    /* Footer */
+    .footer {
+      background: var(--navy);
+      color: var(--white);
+      padding: 60px 0 30px;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-brand h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+    
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: var(--slate);
+      line-height: 1.7;
+    }
+    
+    .footer-links h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--gold);
+    }
+    
+    .footer-links a {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--slate);
+      padding: 6px 0;
+      transition: color 0.2s;
+    }
+    
+    .footer-links a:hover {
+      color: var(--white);
+    }
+    
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid, .research-intro, .contact-grid, .team-leader-grid, .info-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-card {
+        max-width: 100%;
+      }
+      
+      .team-leader-avatar {
+        margin: 0 auto 24px;
+      }
+      
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy-light);
+        flex-direction: column;
+        padding: 16px;
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .menu-btn {
+        display: block;
+      }
+      
+      .hero {
+        padding: 48px 0;
+      }
+      
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .section {
+        padding: 48px 0;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo" onclick="showPage('home')">
+          <div class="logo-mark"><img src="images/im2.png" alt="CE³S Lab Logo"></div>
+          <div class="logo-text">
+            <h1>CE³S Lab</h1>
+          </div>
+        </div>
+        
+        <nav class="nav-links" id="navLinks">
+          <div class="nav-link active" data-page="home" onclick="showPage('home')">Home</div>
+          <div class="nav-link" data-page="research" onclick="showPage('research')">Research</div>
+          <div class="nav-link" data-page="publications" onclick="showPage('publications')">Publications</div>
+          <div class="nav-link" data-page="team" onclick="showPage('team')">Our Team</div>
+          <div class="nav-link" data-page="collaborators" onclick="showPage('collaborators')">Collaborators</div>
+          <div class="nav-link" data-page="contact" onclick="showPage('contact')">Contact</div>
+        </nav>
+        
+        <button class="menu-btn" onclick="toggleNav()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge">🌱 Circular Economy Research</div>
+            <h2>CE³S Lab for Circular Economy, Energy & Environmental Sustainability</h2>
+            <p class="hero-desc">Advancing sustainable solutions through research in solar panel recycling, discrete element modelling, waste-to-energy systems, and life cycle analysis.</p>
+            
+            <div class="hero-btns">
+              <button class="btn btn-gold" onclick="showPage('research')">Our Research →</button>
+              <button class="btn btn-outline" onclick="showPage('publications')">Publications</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Research Focus Areas</h2>
+          <p>Our lab addresses critical environmental sustainability challenges</p>
+        </div>
+        <div class="project-grid">
+          <div class="project-card" onclick="showPage('research')">
+            <h4>☀️ Solar Panel Recycling</h4>
+            <p>Developing innovative processes for recycling end-of-life photovoltaic panels using DEM and advanced separation techniques.</p>
+          </div>
+          <div class="project-card" onclick="showPage('research')">
+            <h4>🔄 Circular Economy</h4>
+            <p>Creating sustainable material recovery pathways and circular economy solutions for the renewable energy industry.</p>
+          </div>
+          <div class="project-card" onclick="showPage('research')">
+            <h4>⚡ Waste-to-Energy</h4>
+            <p>Exploring biogas, biodiesel, and bioethanol production from waste streams for sustainable energy solutions.</p>
+          </div>
+          <div class="project-card" onclick="showPage('research')">
+            <h4>📊 Life Cycle Analysis</h4>
+            <p>Comprehensive energy, exergy, and sustainability analyses across multiple sectors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RESEARCH PAGE -->
+  <div id="page-research" class="page">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Research</h2>
+          <p>Advancing sustainable solutions through computational modelling and environmental engineering</p>
+        </div>
+        
+        <div class="research-intro">
+          <div class="research-text">
+            <p>The CE³S Lab focuses on developing innovative solutions for environmental sustainability challenges. Our research spans from discrete element modelling for particle separation processes to comprehensive life cycle analyses of renewable energy systems.</p>
+            <p>We employ advanced computational methods, experimental validation, and techno-economic analysis to address critical issues in solar panel recycling, waste management and clean energy systems.</p>
+          </div>
+          <div>
+            <h4 style="margin-bottom: 12px; font-weight: 600;">Research Areas</h4>
+            <div class="research-areas">
+              <span class="area-tag">DEM Modelling</span>
+              <span class="area-tag">Solar Recycling</span>
+              <span class="area-tag">Waste-to-Energy</span>
+              <span class="area-tag">Life Cycle Analysis</span>
+              <span class="area-tag">Circular Economy</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion" id="researchAccordion"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PUBLICATIONS PAGE -->
+  <div id="page-publications" class="page">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Publications</h2>
+          <p>35 Journal Articles • 3 Book Chapters • 10 Conference Papers</p>
+        </div>
+        
+        <div class="pub-tabs">
+          <div class="pub-tab active" data-type="journals" onclick="showPubType('journals')">Journal Articles <span class="count">35</span></div>
+          <div class="pub-tab" data-type="books" onclick="showPubType('books')">Book Chapters <span class="count">3</span></div>
+          <div class="pub-tab" data-type="conferences" onclick="showPubType('conferences')">Conferences <span class="count">10</span></div>
+        </div>
+        
+        <div class="sort-bar" id="sortBar">
+          <div class="sort-btn active" data-sort="year" onclick="sortPubs('year')">By Year</div>
+          <div class="sort-btn" data-sort="citations" onclick="sortPubs('citations')">By Citations</div>
+        </div>
+        
+        <div class="pub-list" id="pubList"></div>
+        
+        <div style="text-align: center; margin-top: 32px;">
+          <a href="https://scholar.google.com/citations?user=YE2pEAIAAAAJ" target="_blank" class="btn btn-gold">View All on Google Scholar →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TEAM PAGE -->
+  <div id="page-team" class="page">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Team</h2>
+          <p>Meet the researchers behind CE³S Lab</p>
+        </div>
+        
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- COLLABORATORS PAGE -->
+  <div id="page-collaborators" class="page">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Collaborators</h2>
+          <p>Our valued research partners and collaborators from around the world</p>
+        </div>
+        <div class="collab-grid" id="collabGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div id="page-contact" class="page">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contact</h2>
+          <p>Interested in collaboration? Get in touch</p>
+        </div>
+        
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>Get in Touch</h3>
+            <p>We're open to research collaborations, speaking engagements, and academic discussions in solar panel recycling, DEM, waste to energy, and circular economy.</p>
+            <ul class="contact-list">
+              <li><div class="contact-icon">✉️</div><div><strong>Email</strong><br>h.chowdhury@unsw.edu.au</div></li>
+              <li><div class="contact-icon">✉️</div><div><strong>Alt Email</strong><br>hemalunsw13@gmail.com</div></li>
+              <li><div class="contact-icon">📞</div><div><strong>Phone</strong><br>+61487952352</div></li>
+              <li><div class="contact-icon">📍</div><div><strong>Location</strong><br>School of Chemical Engineering<br>UNSW Sydney, NSW 2052, Australia</div></li>
+            </ul>
+          </div>
+          
+          <div class="contact-form" id="contactFormWrapper">
+            <form id="contactForm" onsubmit="submitContact(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Name</label>
+                  <input type="text" class="form-input" id="contactName" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-input" id="contactEmail" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Subject</label>
+                <input type="text" class="form-input" id="contactSubject">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message</label>
+                <textarea class="form-textarea" id="contactMessage" required></textarea>
+              </div>
+              <button type="submit" class="form-submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-head">
+        <div class="modal-avatar" id="modalAvatar">HC</div>
+        <div class="modal-name" id="modalName">Name</div>
+        <div class="modal-title" id="modalTitle">Title</div>
+        <div class="modal-inst" id="modalInst">Institution</div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4>About</h4>
+          <p id="modalBio">Bio text here</p>
+        </div>
+        <div class="modal-section">
+          <h4>Research Interests</h4>
+          <div class="modal-interests" id="modalInterests"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>CE³S Lab</h3>
+          <p>Circular Economy, Energy & Environmental Sustainability Lab. Advancing sustainable solutions through innovative research.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('research')">Research</a>
+          <a href="#" onclick="showPage('publications')">Publications</a>
+          <a href="#" onclick="showPage('collaborators')">Collaborators</a>
+        </div>
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <a href="https://orcid.org/0000-0001-6291-4236" target="_blank">ORCID</a>
+          <a href="https://scholar.google.com/citations?user=YE2pEAIAAAAJ" target="_blank">Google Scholar</a>
+          <a href="https://www.researchgate.net/profile/Hemal-Chowdhury" target="_blank">ResearchGate</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=57196971861" target="_blank">Scopus</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2024 CE³S Lab
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================
+    // DATA
+    // ============================================
+    
+    const teamData = {
+      name: "Hemal Chowdhury",
+      title: "PhD Candidate, School of Chemical Engineering",
+      institution: "University of New South Wales (UNSW), Sydney",
+      photoPlaceholder: "HC",
+      bio: "I am a PhD candidate at UNSW Sydney, specializing in Chemical Engineering. My research focuses on Discrete Element Modelling of End-of-Life Solar Panel Particle Separation Process in a Multi-Deck Banana Screen under the supervision of Professor Yansong Shen.",
+      stats: { publications: 35, citations: 1742, hIndex: 24, i10Index: 32 },
+      researchInterests: ["Discrete Element Modelling", "Solar Panel Recycling", "Waste to Energy", "Circular Economy", "Life Cycle Analysis", "Techno-economic Analysis"],
+      links: {
+        scholar: "https://scholar.google.com/citations?user=YE2pEAIAAAAJ",
+        linkedin: "https://www.linkedin.com/in/hemal-chowdhury86415317a",
+        orcid: "https://orcid.org/0000-0001-6291-4236"
+      },
+      education: [
+        { degree: "Doctor of Engineering in Chemical Engineering", institution: "University of New South Wales (UNSW), Sydney", year: "2023 - Present (Expected Aug 2026)" },
+        { degree: "Bachelor of Science (BSc) in Mechanical Engineering", institution: "Chittagong University of Engineering & Technology (CUET), Bangladesh", year: "2014 - 2018" }
+      ],
+      employment: [
+        { position: "Research Assistant", organization: "SunSPOT group, School of Photovoltaic and Renewable Energy Engineering, UNSW", period: "May 2023 - May 2024" },
+        { position: "Maintenance Engineer", organization: "Bangladesh Steel and Re-rolling Mills (BSRM), Chattogram, Bangladesh", period: "May 2019 - February 2023" },
+        { position: "Research Assistant (Remote)", organization: "King Fahd University of Petroleum and Minerals, Dhahran, Saudi Arabia", period: "January 2018 - June 2020" }
+      ],
+      reviewerFor: [
+        "Journal of Cleaner Production (Elsevier)",
+        "Applied Energy (Elsevier)",
+        "Energy (Elsevier)",
+        "Energy Reports (Elsevier)",
+        "Clean Technology and Environmental Policy (Springer)",
+        "Discover Sustainability (Springer)",
+        "Environmental Science and Pollution Research (Springer)",
+        "Environmental Innovation and Technology (Elsevier)",
+        "International Journal of Energy Research (Wiley)",
+        "Environmental Progress and Sustainable Energy (Wiley)",
+        "Environment, Development and Sustainability (Springer)",
+        "Energy Resources: Part A (Taylor & Francis)"
+      ]
+    };
+    
+    const teamMembers = [
+      {
+        id: "hemal-chowdhury",
+        name: "Hemal Chowdhury",
+        title: "PhD Candidate",
+        institution: "School of Chemical Engineering, UNSW Sydney",
+        photo: "images/ga.jpeg",
+        photoPlaceholder: "HC",
+        bio: "PhD candidate specializing in Discrete Element Modelling of End-of-Life Solar Panel Particle Separation Process under the supervision of Professor Yansong Shen.",
+        researchInterests: ["Discrete Element Modelling", "Solar Panel Recycling", "Waste to Energy", "Circular Economy"],
+        education: [
+        { degree: "Doctor of Engineering in Chemical Engineering", institution: "University of New South Wales (UNSW), Sydney", year: "2023 - Present (Expected Aug 2026)" },
+        { degree: "Bachelor of Science (BSc) in Mechanical Engineering", institution: "Chittagong University of Engineering & Technology (CUET), Bangladesh", year: "2014 - 2018" }
+      ],
+        employment: [
+        { position: "Research Assistant", organization: "SunSPOT group, School of Photovoltaic and Renewable Energy Engineering, UNSW", period: "May 2023 - May 2024" },
+        { position: "Maintenance Engineer", organization: "Bangladesh Steel and Re-rolling Mills (BSRM), Chattogram, Bangladesh", period: "May 2019 - February 2023" },
+        { position: "Research Assistant (Remote)", organization: "King Fahd University of Petroleum and Minerals, Dhahran, Saudi Arabia", period: "January 2018 - June 2020" }
+      ],
+        isLeader: false,
+        links: {
+          scholar: "https://scholar.google.com/citations?user=YE2pEAIAAAAJ",
+          linkedin: "https://www.linkedin.com/in/hemal-chowdhury86415317a",
+          orcid: "https://orcid.org/0000-0001-6291-4236",
+          researchgate: "https://www.researchgate.net/profile/Hemal-Chowdhury"
+        }
+      },
+      {
+        id: "tamal-chowdhury",
+        name: "Tamal Chowdhury",
+        title: "PhD Candidate (Final Year)",
+        institution: "School of Photovoltaic and Renewable Energy Engineering, UNSW Sydney",
+        email: "tamal.chowdhury@unsw.edu.au",
+        photo: "images/tm.jpeg",
+        photoPlaceholder: "TC",
+        bio: "PhD candidate researching 'Potential of Establishing Low-carbon PV Glass Circular Economy in Australia' under Dr. Richard Corkish. Expert in renewable energy, circular economy, and sustainability analysis with 35 journal articles and 1747+ citations.",
+        researchInterests: ["Circular Economy", "PV Glass Recycling", "Renewable Energy", "Sustainability", "Waste Management"],
+        isLeader: false,
+        stats: { publications: 35, citations: 1747, hIndex: 24, i10Index: 32 },
+        education: [
+          { degree: "Doctor of Philosophy", institution: "School of Photovoltaic and Renewable Energy Engineering, UNSW Sydney", year: "2023 - 2027 (Expected Aug 2026)", thesis: "Potential of Establishing Low-carbon PV Glass Circular Economy in Australia" },
+          { degree: "Bachelor of Science (BSc) in Electrical Engineering", institution: "Chittagong University of Engineering & Technology (CUET), Bangladesh", year: "2014 - 2018" }
+        ],
+        employment: [
+          { position: "Administrative Assistant (Casual)", organization: "Australian Centre for Advanced Photovoltaics (ACAP), UNSW", period: "Nov 2023 - Ongoing" },
+          { position: "Research Assistant (Casual)", organization: "Essential Energy Tariff Behavioral Trial, UNSW", period: "May 2023 - Oct 2023" },
+          { position: "Teaching Assistant (Casual)", organization: "SOLA 4012: PV Systems Design, UNSW", period: "May 2023 - Aug 2023" },
+          { position: "Research Assistant (Remote)", organization: "King Fahd University of Petroleum and Minerals, Saudi Arabia", period: "Aug 2019 - Jan 2023" },
+          { position: "Maintenance Engineer (Electrical)", organization: "Bangladesh Steel and Re-rolling Mills (BSRM)", period: "Nov 2019 - Jul 2020" }
+        ],
+        links: {
+          scholar: "https://scholar.google.com/citations?user=fnltUFQAAAAJ&hl=en",
+          linkedin: "https://www.linkedin.com/in/tamal-chowdhury-932536206/",
+          orcid: "https://orcid.org/0000-0001-8975-7752",
+          researchgate: "https://www.researchgate.net/profile/Tamal-Chowdhury-3"
+        }
+      },
+      {
+        id: "piyal-chowdhury",
+        name: "Piyal Chowdhury",
+        title: "Bsc in Computer Science and Engineering",
+        institution: "University of Science and Technology Chittagong (USTC)",
+        photo: "images/pv.jpeg",
+        photoPlaceholder: "PC",
+        bio: "Active researcher contributing to circular economy and photovoltaic recycling research with a focus on sustainable material recovery, green solvents and biochar applications.",
+        researchInterests: ["Solar Panel Recycling", "Circular Economy", "Biochar", "Green Solvents", "Sustainable Materials"],
+        isLeader: false,
+        links: {
+          scholar: "https://scholar.google.com/citations?hl=en&user=CqyPcNoAAAAJ",
+          linkedin: "https://www.linkedin.com/in/piyal-chowdhury",
+          orcid: "https://orcid.org/0009-0004-6742-2344"
+        }
+      }
+    ];
+    
+    const collaborators = [
+      { id: "richard-corkish", name: "Dr. Richard Corkish", title: "Former COO, Australian Centre for Advanced Photovoltaics (ACAP)", institution: "School of Photovoltaic and Renewable Energy Engineering, UNSW Sydney", email: "r.corkish@unsw.edu.au", photo: "images/richard-corkish.jpg", photoPlaceholder: "RC", bio: "Dr. Richard Corkish is a renowned expert in photovoltaic and renewable energy engineering with extensive experience in solar energy research and development.", researchInterests: ["Photovoltaics", "Solar Energy", "Renewable Energy Systems", "PV Recycling"], collaborations: 6, links: { scholar: "https://scholar.google.com/citations?user=Yy3iNooAAAAJ&hl=en", linkedin: "https://www.linkedin.com/in/richard-corkish-03895720/", orcid: "https://orcid.org/0000-0001-7730-6284", researchgate: "https://www.researchgate.net/profile/Richard-Corkish" } },
+      { id: "elza-bontempi", name: "Professor Elza Bontempi", title: "Full Professor of Chemistry", institution: "Department of Industrial Engineering, University of Brescia, Italy", email: "elza.bontempi@unibs.it", photo: "images/elza-bontempi.jpg", photoPlaceholder: "EB", bio: "Professor Elza Bontempi is an expert in materials science and environmental sustainability, specializing in waste management and circular economy solutions.", researchInterests: ["Materials Science", "Waste Management", "Circular Economy", "Environmental Sustainability"], collaborations: 4, links: { scholar: "https://scholar.google.com/citations?user=TfXpfVYAAAAJ", linkedin: "https://www.linkedin.com/in/elza-bontempi-869b53b1/", orcid: "https://orcid.org/0000-0003-1656-7506", researchgate: "https://www.researchgate.net/profile/Elza-Bontempi" } },
+      { id: "sadiq-sait", name: "Professor Sadiq M. Sait", title: "Professor", institution: "Department of Computer Engineering, King Fahd University of Petroleum & Minerals, Saudi Arabia", email: "sadiq@kfupm.edu.sa", photo: "images/sadiq-sait.jpg", photoPlaceholder: "SS", bio: "Professor Sadiq M. Sait is a distinguished researcher with expertise in optimization algorithms and their applications in engineering and energy systems.", researchInterests: ["Optimization Algorithms", "Computer Engineering", "Energy Systems", "Sustainable Development"], collaborations: 18, links: { scholar: "https://scholar.google.com/citations?user=wHM8GRYAAAAJ", linkedin: "https://www.linkedin.com/in/sadikimsait/", orcid: "https://orcid.org/0000-0002-5728-2423", researchgate: "" } }
+    ];
+    
+    const researchPrograms = [
+      { id: 1, title: "Solar Panel Recycling & Circular Economy", description: "With millions of tonnes of solar waste expected by 2050, efficient recycling is crucial. Our research develops innovative processes for recycling end-of-life photovoltaic panels using discrete element modelling and advanced separation techniques.", projects: [{ title: "DEM Study of Particle Separation", description: "Superquadric DEM study of particle separation in multi-deck banana vibrating screens for efficient solar panel material recovery." }, { title: "Green Solvents for PV Recycling", description: "Research on environmentally friendly solvents for end-of-life photovoltaic module recycling with economic and environmental analysis." }, { title: "Circular PV Industry Standards", description: "Developing standardization pathways for material recovery and design challenges in the circular PV industry." }] },
+      { id: 2, title: "Waste-to-Energy & Biogas Systems", description: "Our research explores sustainable energy solutions from waste streams, including biogas production, biodiesel synthesis, and bioethanol development from agricultural and food waste.", projects: [{ title: "Biogas from Refugee Camps", description: "Developing biogas and bioelectricity systems for sustainable development goals in Rohingya refugee communities." }, { title: "Biodiesel from Waste", description: "Synthesis of biodiesel from chicken skin waste as an economic and environmental biofuel feedstock." }, { title: "Livestock Waste Management", description: "Latest advancements in livestock waste management and biogas production technologies." }] },
+      { id: 3, title: "Energy & Exergy Analysis", description: "Comprehensive energy and exergy analyses across industrial, residential, commercial, and transportation sectors to assess sustainability and efficiency.", projects: [{ title: "Industrial Sector Sustainability", description: "Exergetic efficiency analysis of industrial sectors including furnaces and air compressors." }, { title: "Power Generation Analysis", description: "Energy, exergy and sustainability analyses of power generation sectors." }, { title: "Transportation Sector", description: "Energy and exergy assessment with updated Reistad estimates for transportation sustainability." }] },
+      { id: 4, title: "Environmental Impact & COVID-19 Research", description: "Research on environmental impacts including marine plastic pollution from COVID-19 face masks and healthcare waste generation during the pandemic.", projects: [{ title: "Marine Plastic Pollution", description: "Estimating marine plastic pollution from COVID-19 face masks in coastal regions (185 citations)." }, { title: "Healthcare Waste", description: "Estimation of healthcare waste generation during COVID-19 pandemic (125 citations)." }, { title: "Mega-Events & Disease Spread", description: "Analysis of mega-events as potential super spreaders of infectious diseases." }] }
+    ];
+    
+    const publications = {
+      journals: [
+        { id: 1, title: "Necessity for recycling photovoltaic glass: Managing resource constraints and environmental impacts of antimony in terawatt scale photovoltaics", authors: ["Piyal Chowdhury", "Tamal Chowdhury", "Hemal Chowdhury", "Richard Corkish", "Nathan L. Chang"], journal: "Solar Energy Materials and Solar Cells", year: 2026, volume: "295, 114012", citations: 0, tags: ["Solar Panel Recycling", "Photovoltaics"] },
+        { id: 2, title: "Standardization as a pathway to a circular PV industry: Addressing material recovery and design challenges", authors: ["Piyal Chowdhury", "Hemal Chowdhury", "Tamal Chowdhury", "Richard Corkish"], journal: "Solar Energy Materials and Solar Cells", year: 2026, volume: "296, 114067", citations: 0, tags: ["Circular Economy", "PV Industry"] },
+        { id: 3, title: "Green solvents for end-of-life photovoltaic module recycling: Mechanisms, applications, environmental and economic perspectives", authors: ["Piyal Chowdhury", "Tamal Chowdhury", "Priyom Das", "Hemal Chowdhury", "Elza Bontempi", "Richard Corkish"], journal: "Solar Energy Materials and Solar Cells", year: 2026, volume: "295, 113964", citations: 0, tags: ["Green Solvents", "PV Recycling"] },
+        { id: 4, title: "Superquadric DEM study of the particle separation process in a multi-deck banana vibrating screen", authors: ["Hemal Chowdhury", "Zhouzun Xie", "Yansong Shen"], journal: "Advanced Powder Technology, Elsevier", year: 2025, volume: "36, 9", citations: 0, tags: ["DEM", "Particle Separation"] },
+        { id: 5, title: "Food waste to biochar; a potential sustainable solution for Australia: a comprehensive review", authors: ["Piyal Chowdhury", "Tamal Chowdhury", "Hemal Chowdhury", "Elza Bontempi"], journal: "Carbon Research, Springer", year: 2025, volume: "4, 41", citations: 0, tags: ["Biochar", "Food Waste"] },
+        { id: 16, title: "Estimating marine plastic pollution from COVID-19 face masks in coastal regions", authors: ["Hemal Chowdhury", "Tamal Chowdhury", "Sadiq M. Sait"], journal: "Marine Pollution Bulletin, Elsevier", year: 2021, volume: "168, 112419", citations: 185, doi: "10.1016/j.marpolbul.2021.112419", tags: ["Marine Pollution", "COVID-19"] },
+        { id: 19, title: "Estimation of the healthcare waste generation during COVID-19 pandemic in Bangladesh", authors: ["Tamal Chowdhury", "Hemal Chowdhury", "et al."], journal: "Science of the Total Environment, Elsevier", year: 2021, volume: "811, 152295", citations: 125, tags: ["Healthcare Waste", "COVID-19"] },
+        { id: 25, title: "Developing and evaluating a Stand-alone Hybrid Energy System for Rohingya Refugee Community in Bangladesh", authors: ["Tamal Chowdhury", "Hemal Chowdhury", "et al."], journal: "Energy, Elsevier", year: 2020, volume: "191, 116568", citations: 112, tags: ["Hybrid Energy", "Rohingya"] },
+        { id: 22, title: "Latest Advancements on Livestock Waste Management and Biogas Production: Bangladesh's perspective", authors: ["Tamal Chowdhury", "Hemal Chowdhury", "et al."], journal: "Journal of Cleaner Production, Elsevier", year: 2020, volume: "272, 122818", citations: 98, tags: ["Biogas", "Livestock Waste"] },
+        { id: 23, title: "Potential of Biogas and Bioelectricity Production from Rohingya Camp in Bangladesh", authors: ["Hemal Chowdhury", "Tamal Chowdhury", "et al."], journal: "Energy, Elsevier", year: 2020, volume: "214, 118837", citations: 95, tags: ["Biogas", "Bioelectricity"] },
+        { id: 33, title: "A study on exergetic efficiency vis-à-vis sustainability of industrial sector in Bangladesh", authors: ["Hemal Chowdhury", "Tamal Chowdhury", "et al."], journal: "Journal of Cleaner Production, Elsevier", year: 2019, volume: "231, 297-306", citations: 92, tags: ["Exergy", "Industrial"] }
+      ],
+      books: [
+        { id: 1, title: "Edible bio-oil production from microalgae", authors: ["Nazia Hossain", "Tamal Chowdhury", "Hemal Chowdhury", "et al."], book: "Microalgae Cultivation, Recovery of Compounds and Applications", publisher: "Elsevier", year: 2021, pages: "91-116", isbn: "9780128212189", doi: "https://doi.org/10.1016/B978-0-12-821218-9.00004-9" },
+        { id: 2, title: "Membrane-based technologies for industrial wastewater treatment and resource recovery", authors: ["Tamal Chowdhury", "Hemal Chowdhury", "et al."], book: "Membrane-Based Hybrid Processes for Wastewater Treatment", publisher: "Elsevier", year: 2021, pages: "403-421", isbn: "9780128238042", doi: "https://doi.org/10.1016/B978-0-12-823804-2.00005-7" },
+        { id: 3, title: "Biofuel production from food waste biomass and application of machine learning for process management", authors: ["Hemal Chowdhury", "Tamal Chowdhury", "et al."], book: "Advanced Technology for the Conversion of Waste into Fuels and Chemicals", publisher: "Elsevier", year: 2021, pages: "77-99", isbn: "9780128235270", doi: "https://doi.org/10.1016/B978-0-12-823139-5.00004-6" }
+      ],
+      conferences: [
+        { id: 1, title: "A Study on Renewable Energy in Smart Grid", authors: ["Pranta Barua", "Tamal Chowdhury", "Hemal Chowdhury", "et al."], conference: "National Conference on Energy Technology and Industrial Automation 2018 (NCETIA 2018)", location: "CUET, Chattogram, Bangladesh", year: 2018, isbn: "978-984-34-5487-4" },
+        { id: 2, title: "Feasibility Study of Hybrid Renewable Energy System for Electrification of Kutubdia", authors: ["Tamal Chowdhury", "Hemal Chowdhury", "et al."], conference: "5th International Conference on Mechanical, Industrial & Energy Engineering (ICMIEE 2018)", location: "KUET, Khulna, Bangladesh", year: 2018, isbn: "978-984-34-5263-3" },
+        { id: 3, title: "Biodiesel Production from Chicken Skin: A Green Energy for Bangladesh", authors: ["Tamal Chowdhury", "Hemal Chowdhury", "et al."], conference: "ICMIEE 2018", location: "KUET, Khulna, Bangladesh", year: 2018, isbn: "978-984-34-5263-3" },
+        { id: 9, title: "Waste Heat Recovery in Industries: Alternative Way to Reduction of Thermal Pollution", authors: ["Pranta Barua", "Hemal Chowdhury", "et al."], conference: "International Conference on Mechanical Engineering and Renewable Energy 2017 (ICMERE2017)", location: "CUET, Chattogram, Bangladesh", year: 2017, issn: "2221-2213" },
+        { id: 10, title: "Waste Heat Thermal Storage System a Way to Renewable Energy", authors: ["Tamal Chowdhury", "et al.", "Hemal Chowdhury"], conference: "International Conference on Mechanical, Industrial and Materials Engineering 2017 (ICMIME2017)", location: "RUET, Rajshahi, Bangladesh", year: 2017, isbn: "978-984-34-3476-0" }
+      ]
+    };
+    
+    // ============================================
+    // STATE
+    // ============================================
+    let currentPubType = 'journals';
+    let currentSort = 'year';
+    
+    // ============================================
+    // INIT
+    // ============================================
+    document.addEventListener('DOMContentLoaded', function() {
+      renderResearch();
+      renderPublications();
+      renderTeam();
+      renderCollaborators();
+    });
+    
+    // ============================================
+    // NAVIGATION
+    // ============================================
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      document.querySelector('.nav-link[data-page="' + pageId + '"]').classList.add('active');
+      
+      document.getElementById('navLinks').classList.remove('active');
+      window.scrollTo(0, 0);
+    }
+    
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('active');
+    }
+    
+    // ============================================
+    // RESEARCH
+    // ============================================
+    function renderResearch() {
+      const container = document.getElementById('researchAccordion');
+      container.innerHTML = researchPrograms.map((prog, idx) => `
+        <div class="accordion-item ${idx === 0 ? 'open' : ''}">
+          <div class="accordion-head" onclick="toggleAccordion(this)">
+            <h3>Program ${prog.id}: ${prog.title}</h3>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p>${prog.description}</p>
+              <div class="project-grid">
+                ${prog.projects.map(p => `
+                  <div class="project-card">
+                    <h4>${p.title}</h4>
+                    <p>${p.description}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function toggleAccordion(header) {
+      const item = header.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }
+    
+    // ============================================
+    // PUBLICATIONS
+    // ============================================
+    function renderPublications() {
+      const container = document.getElementById('pubList');
+      const sortBar = document.getElementById('sortBar');
+      
+      let items = publications[currentPubType] || [];
+      
+      sortBar.style.display = currentPubType === 'journals' ? 'flex' : 'none';
+      
+      if (currentPubType === 'journals') {
+        items = currentSort === 'citations' 
+          ? [...items].sort((a, b) => (b.citations || 0) - (a.citations || 0))
+          : [...items].sort((a, b) => b.year - a.year);
+        
+        container.innerHTML = items.map(p => `
+          <div class="pub-card">
+            <div class="pub-top">
+              <div class="pub-title">${p.title}</div>
+              <div class="pub-cite">📄 ${p.citations || 0}</div>
+            </div>
+            <div class="pub-authors">${p.authors.join(', ')}</div>
+            <div><span class="pub-journal">${p.journal}</span><span class="pub-meta">${p.volume ? ' • ' + p.volume : ''} • (${p.year})</span></div>
+            <div class="pub-tags">${(p.tags || []).map(t => '<span class="pub-tag">' + t + '</span>').join('')}</div>
+            ${p.doi ? '<div class="pub-doi"><a href="https://doi.org/' + p.doi + '" target="_blank">View DOI →</a></div>' : ''}
+          </div>
+        `).join('');
+      } else if (currentPubType === 'books') {
+        container.innerHTML = items.map(p => `
+          <div class="pub-card">
+            <div class="pub-title">${p.title}</div>
+            <div class="pub-authors">${p.authors.join(', ')}</div>
+            <div class="pub-meta">In: <em>${p.book}</em></div>
+            <div><span class="pub-journal">${p.publisher}, ${p.year}</span><span class="pub-meta"> • Pages ${p.pages}</span></div>
+            <div class="pub-meta">ISBN: ${p.isbn}</div>
+            ${p.doi ? '<div class="pub-doi"><a href="' + p.doi + '" target="_blank">View DOI →</a></div>' : ''}
+          </div>
+        `).join('');
+      } else {
+        container.innerHTML = items.map(p => `
+          <div class="pub-card">
+            <div class="pub-title">${p.title}</div>
+            <div class="pub-authors">${p.authors.join(', ')}</div>
+            <div class="pub-journal">${p.conference}</div>
+            <div class="pub-meta">${p.location}, ${p.year}${p.isbn ? ' • ISBN: ' + p.isbn : ''}${p.issn ? ' • ISSN: ' + p.issn : ''}</div>
+          </div>
+        `).join('');
+      }
+    }
+    
+    function showPubType(type) {
+      currentPubType = type;
+      document.querySelectorAll('.pub-tab').forEach(t => t.classList.remove('active'));
+      document.querySelector('.pub-tab[data-type="' + type + '"]').classList.add('active');
+      renderPublications();
+    }
+    
+    function sortPubs(sort) {
+      currentSort = sort;
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.sort-btn[data-sort="' + sort + '"]').classList.add('active');
+      renderPublications();
+    }
+    
+    // ============================================
+    // TEAM
+    // ============================================
+    function renderTeam() {
+      const t = teamData;
+      
+      // Render team members grid with detailed info
+      document.getElementById('teamGrid').innerHTML = teamMembers.map(m => `
+        <div class="team-card ${m.isLeader ? 'leader' : ''}" onclick="showTeamMember('${m.id}')">
+          <div class="team-card-avatar" id="avatar-${m.id}">
+            <img src="${m.photo}" alt="${m.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='${m.photoPlaceholder}';">
+          </div>
+          <div class="team-card-name">${m.name}</div>
+          <div class="team-card-title">${m.title}</div>
+          <div class="team-card-inst">${m.institution}</div>
+          ${m.stats ? `<div style="display:flex;gap:12px;justify-content:center;margin:10px 0;">
+            <span style="font-size:0.75rem;color:var(--slate);">📄 ${m.stats.publications} pubs</span>
+            <span style="font-size:0.75rem;color:var(--slate);">📊 ${m.stats.citations} cites</span>
+            <span style="font-size:0.75rem;color:var(--slate);">H: ${m.stats.hIndex}</span>
+          </div>` : ''}
+          <div class="team-card-interests">${m.researchInterests.slice(0, 3).map(i => '<span class="team-card-interest">' + i + '</span>').join('')}</div>
+          <div class="social-links">
+            <a href="${m.links.scholar}" target="_blank" class="social-link ${!m.links.scholar ? 'disabled' : ''}" title="Google Scholar" onclick="event.stopPropagation()">🎓</a>
+            <a href="${m.links.linkedin}" target="_blank" class="social-link ${!m.links.linkedin ? 'disabled' : ''}" title="LinkedIn" onclick="event.stopPropagation()">in</a>
+            <a href="${m.links.orcid}" target="_blank" class="social-link ${!m.links.orcid ? 'disabled' : ''}" title="ORCID" onclick="event.stopPropagation()">ID</a>
+            ${m.links.researchgate ? `<a href="${m.links.researchgate}" target="_blank" class="social-link" title="ResearchGate" onclick="event.stopPropagation()">RG</a>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function showTeamMember(id) {
+      const m = teamMembers.find(x => x.id === id);
+      if (!m) return;
+      
+      // Clear any previous extra content
+      const modalBody = document.querySelector('.modal-body');
+      const extraSections = modalBody.querySelectorAll('.modal-section-extra');
+      extraSections.forEach(s => s.remove());
+      
+      document.getElementById('modalAvatar').innerHTML = `<img src="${m.photo}" alt="${m.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='${m.photoPlaceholder}';">`;
+      document.getElementById('modalName').textContent = m.name;
+      document.getElementById('modalTitle').textContent = m.title;
+      document.getElementById('modalInst').textContent = m.institution;
+      document.getElementById('modalBio').textContent = m.bio;
+      document.getElementById('modalInterests').innerHTML = m.researchInterests.map(i => '<span class="modal-interest">' + i + '</span>').join('');
+      
+      // Add stats if available
+      let extraContent = '';
+      if (m.stats) {
+        extraContent += `<div class="modal-section modal-section-extra"><h4>Statistics</h4><div style="display:flex;gap:20px;flex-wrap:wrap;">
+          <div><strong style="font-size:1.3rem;color:var(--gold);">${m.stats.publications}</strong><br><span style="font-size:0.8rem;color:var(--slate);">Publications</span></div>
+          <div><strong style="font-size:1.3rem;color:var(--gold);">${m.stats.citations}</strong><br><span style="font-size:0.8rem;color:var(--slate);">Citations</span></div>
+          <div><strong style="font-size:1.3rem;color:var(--gold);">${m.stats.hIndex}</strong><br><span style="font-size:0.8rem;color:var(--slate);">H-Index</span></div>
+          <div><strong style="font-size:1.3rem;color:var(--gold);">${m.stats.i10Index}</strong><br><span style="font-size:0.8rem;color:var(--slate);">i10-Index</span></div>
+        </div></div>`;
+      }
+      if (m.education) {
+        extraContent += `<div class="modal-section modal-section-extra"><h4>Education</h4>${m.education.map(e => `<div style="margin-bottom:10px;"><strong style="font-size:0.9rem;">${e.degree}</strong><br><span style="font-size:0.85rem;color:var(--slate);">${e.institution}</span><br><span style="font-size:0.8rem;color:var(--gold);">${e.year}</span></div>`).join('')}</div>`;
+      }
+      if (m.employment) {
+        extraContent += `<div class="modal-section modal-section-extra"><h4>Employment</h4>${m.employment.map(e => `<div style="margin-bottom:10px;"><strong style="font-size:0.9rem;">${e.position}</strong><br><span style="font-size:0.85rem;color:var(--slate);">${e.organization}</span><br><span style="font-size:0.8rem;color:var(--gold);">${e.period}</span></div>`).join('')}</div>`;
+      }
+      
+      // Add social links
+      extraContent += `<div class="modal-section modal-section-extra"><h4>Connect</h4><div class="social-links" style="justify-content:flex-start;">
+        <a href="${m.links.scholar}" target="_blank" class="social-link ${!m.links.scholar ? 'disabled' : ''}" title="Google Scholar">🎓</a>
+        <a href="${m.links.linkedin}" target="_blank" class="social-link ${!m.links.linkedin ? 'disabled' : ''}" title="LinkedIn">in</a>
+        <a href="${m.links.orcid}" target="_blank" class="social-link ${!m.links.orcid ? 'disabled' : ''}" title="ORCID">ID</a>
+        ${m.links.researchgate ? `<a href="${m.links.researchgate}" target="_blank" class="social-link" title="ResearchGate">RG</a>` : ''}
+      </div></div>`;
+      
+      document.getElementById('modalInterests').parentElement.insertAdjacentHTML('afterend', extraContent);
+      
+      document.getElementById('modal').classList.add('active');
+    }
+    
+    // ============================================
+    // COLLABORATORS
+    // ============================================
+    function renderCollaborators() {
+      document.getElementById('collabGrid').innerHTML = collaborators.map(c => `
+        <div class="collab-card" onclick="showCollaborator('${c.id}')">
+          <div class="collab-avatar">
+            <img src="${c.photo}" alt="${c.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='${c.photoPlaceholder}';">
+          </div>
+          <div class="collab-name">${c.name}</div>
+          <div class="collab-title">${c.title}</div>
+          <div class="collab-inst">${c.institution}</div>
+          ${c.email ? '<div class="collab-email">' + c.email + '</div>' : ''}
+          <div class="collab-interests">${c.researchInterests.slice(0, 3).map(i => '<span class="collab-interest">' + i + '</span>').join('')}</div>
+          <div class="social-links">
+            <a href="${c.links.scholar}" target="_blank" class="social-link ${!c.links.scholar ? 'disabled' : ''}" title="Google Scholar" onclick="event.stopPropagation()">🎓</a>
+            <a href="${c.links.linkedin}" target="_blank" class="social-link ${!c.links.linkedin ? 'disabled' : ''}" title="LinkedIn" onclick="event.stopPropagation()">in</a>
+            <a href="${c.links.orcid}" target="_blank" class="social-link ${!c.links.orcid ? 'disabled' : ''}" title="ORCID" onclick="event.stopPropagation()">ID</a>
+            ${c.links.researchgate ? `<a href="${c.links.researchgate}" target="_blank" class="social-link" title="ResearchGate" onclick="event.stopPropagation()">RG</a>` : ''}
+          </div>
+          <div class="collab-count">✦ ${c.collaborations} collaborations</div>
+        </div>
+      `).join('');
+    }
+    
+    function showCollaborator(id) {
+      const c = collaborators.find(x => x.id === id);
+      if (!c) return;
+      
+      // Clear any previous extra content
+      const modalBody = document.querySelector('.modal-body');
+      const extraSections = modalBody.querySelectorAll('.modal-section-extra');
+      extraSections.forEach(s => s.remove());
+      
+      document.getElementById('modalAvatar').innerHTML = `<img src="${c.photo}" alt="${c.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='${c.photoPlaceholder}';">`;
+      document.getElementById('modalName').textContent = c.name;
+      document.getElementById('modalTitle').textContent = c.title;
+      document.getElementById('modalInst').textContent = c.institution;
+      document.getElementById('modalBio').textContent = c.bio;
+      document.getElementById('modalInterests').innerHTML = c.researchInterests.map(i => '<span class="modal-interest">' + i + '</span>').join('');
+      
+      // Add social links section
+      const socialSection = `<div class="modal-section modal-section-extra"><h4>Connect</h4><div class="social-links" style="justify-content:flex-start;">
+        <a href="${c.links.scholar}" target="_blank" class="social-link ${!c.links.scholar ? 'disabled' : ''}" title="Google Scholar">🎓</a>
+        <a href="${c.links.linkedin}" target="_blank" class="social-link ${!c.links.linkedin ? 'disabled' : ''}" title="LinkedIn">in</a>
+        <a href="${c.links.orcid}" target="_blank" class="social-link ${!c.links.orcid ? 'disabled' : ''}" title="ORCID">ID</a>
+        ${c.links.researchgate ? `<a href="${c.links.researchgate}" target="_blank" class="social-link" title="ResearchGate">RG</a>` : ''}
+      </div></div>`;
+      
+      document.getElementById('modalInterests').parentElement.insertAdjacentHTML('afterend', socialSection);
+      
+      document.getElementById('modal').classList.add('active');
+    }
+    
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+      // Clear any extra sections added dynamically
+      const modalBody = document.querySelector('.modal-body');
+      const extraSections = modalBody.querySelectorAll('.modal-section-extra');
+      extraSections.forEach(s => s.remove());
+    }
+    
+    // Close modal on escape or outside click
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+    
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target.id === 'modal') closeModal();
+    });
+    
+    // ============================================
+    // CONTACT
+    // ============================================
+    function submitContact(e) {
+      e.preventDefault();
+      document.getElementById('contactFormWrapper').innerHTML = `
+        <div class="form-success">
+          <h4>✓ Message Sent!</h4>
+          <p>Thank you for reaching out. We'll get back to you soon.</p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
