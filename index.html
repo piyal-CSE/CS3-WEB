@@ -48,13 +48,13 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 94px;
       cursor: pointer;
     }
     
     .logo-mark {
-      width: 44px;
-      height: 44px;
+      width: 115px;
+      height: 56px;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -1495,16 +1495,20 @@
         <div class="research-intro">
           <div class="research-text">
             <p>The CE³S Lab focuses on developing innovative solutions for environmental sustainability challenges. Our research spans from discrete element modelling for particle separation processes to comprehensive life cycle analyses of renewable energy systems.</p>
-            <p>We employ advanced computational methods, experimental validation, and techno-economic analysis to address critical issues in solar panel recycling, waste management and clean energy systems.</p>
+            <p>We employ advanced computational methods, experimental validation and techno-economic analysis to address critical issues in solar panel recycling, waste management and clean energy systems.</p>
           </div>
           <div>
             <h4 style="margin-bottom: 12px; font-weight: 600;">Research Areas</h4>
             <div class="research-areas">
               <span class="area-tag">DEM Modelling</span>
-              <span class="area-tag">Solar Recycling</span>
+              <span class="area-tag">Solar Panel Recycling</span>
               <span class="area-tag">Waste-to-Energy</span>
               <span class="area-tag">Life Cycle Analysis</span>
               <span class="area-tag">Circular Economy</span>
+              <span class="area-tag">Renewable Technology</span>
+              <span class="area-tag">Techno Economic</span>
+              <span class="area-tag">Policy Analysis</span>
+              <span class="area-tag">Life Cycle Assessment</span>
             </div>
           </div>
         </div>
@@ -1536,9 +1540,10 @@
         
         <div class="pub-list" id="pubList"></div>
         
-        <div style="text-align: center; margin-top: 32px;">
-          <a href="https://scholar.google.com/citations?user=YE2pEAIAAAAJ" target="_blank" class="btn btn-gold">View All on Google Scholar →</a>
-        </div>
+        <div style="text-align: center; margin-top: 32px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+  <a href="https://scholar.google.com/citations?user=YE2pEAIAAAAJ" target="_blank" class="btn btn-gold">View All on Google Scholar (Hemal) →</a>
+  <a href="https://scholar.google.com/citations?user=fnltUFQAAAAJ" target="_blank" class="btn btn-gold">View All on Google Scholar (Tamal) →</a>
+</div>
       </div>
     </section>
   </div>
@@ -1582,7 +1587,7 @@
         <div class="contact-grid">
           <div class="contact-info">
             <h3>Get in Touch</h3>
-            <p>We're open to research collaborations, speaking engagements, and academic discussions in solar panel recycling, DEM, waste to energy, and circular economy.</p>
+            <p>We're open to Goverment and Industry collaborations, research collaborations and academic discussions in solar panel recycling, DEM, waste to energy and circular economy.</p>
             <ul class="contact-list">
               <li><div class="contact-icon">✉️</div><div><strong>Email</strong><br>h.chowdhury@unsw.edu.au</div></li>
               <li><div class="contact-icon">✉️</div><div><strong>Alt Email</strong><br>hemalunsw13@gmail.com</div></li>
@@ -1724,6 +1729,7 @@
         photoPlaceholder: "HC",
         bio: "PhD candidate specializing in Discrete Element Modelling of End-of-Life Solar Panel Particle Separation Process under the supervision of Professor Yansong Shen.",
         researchInterests: ["Discrete Element Modelling", "Solar Panel Recycling", "Waste to Energy", "Circular Economy"],
+        stats: { publications: 48, citations: 1757, hIndex: 24, i10Index: 32 },
         education: [
         { degree: "Doctor of Engineering in Chemical Engineering", institution: "University of New South Wales (UNSW), Sydney", year: "2023 - Present (Expected Aug 2026)" },
         { degree: "Bachelor of Science (BSc) in Mechanical Engineering", institution: "Chittagong University of Engineering & Technology (CUET), Bangladesh", year: "2014 - 2018" }
@@ -1752,7 +1758,7 @@
         bio: "PhD candidate researching 'Potential of Establishing Low-carbon PV Glass Circular Economy in Australia' under Dr. Richard Corkish. Expert in renewable energy, circular economy, and sustainability analysis with 35 journal articles and 1747+ citations.",
         researchInterests: ["Circular Economy", "PV Glass Recycling", "Renewable Energy", "Sustainability", "Waste Management"],
         isLeader: false,
-        stats: { publications: 35, citations: 1747, hIndex: 24, i10Index: 32 },
+        stats: { publications: 48, citations: 1747, hIndex: 24, i10Index: 32 },
         education: [
           { degree: "Doctor of Philosophy", institution: "School of Photovoltaic and Renewable Energy Engineering, UNSW Sydney", year: "2023 - 2027 (Expected Aug 2026)", thesis: "Potential of Establishing Low-carbon PV Glass Circular Economy in Australia" },
           { degree: "Bachelor of Science (BSc) in Electrical Engineering", institution: "Chittagong University of Engineering & Technology (CUET), Bangladesh", year: "2014 - 2018" }
@@ -1791,7 +1797,7 @@
     
     const collaborators = [
       { id: "richard-corkish", name: "Dr. Richard Corkish", title: "Former COO, Australian Centre for Advanced Photovoltaics (ACAP)", institution: "School of Photovoltaic and Renewable Energy Engineering, UNSW Sydney", email: "r.corkish@unsw.edu.au", photo: "images/richard-corkish.jpg", photoPlaceholder: "RC", bio: "Dr. Richard Corkish is a renowned expert in photovoltaic and renewable energy engineering with extensive experience in solar energy research and development.", researchInterests: ["Photovoltaics", "Solar Energy", "Renewable Energy Systems", "PV Recycling"], collaborations: 6, links: { scholar: "https://scholar.google.com/citations?user=Yy3iNooAAAAJ&hl=en", linkedin: "https://www.linkedin.com/in/richard-corkish-03895720/", orcid: "https://orcid.org/0000-0001-7730-6284", researchgate: "https://www.researchgate.net/profile/Richard-Corkish" } },
-      { id: "elza-bontempi", name: "Professor Elza Bontempi", title: "Full Professor of Chemistry", institution: "Department of Industrial Engineering, University of Brescia, Italy", email: "elza.bontempi@unibs.it", photo: "images/elza-bontempi.jpg", photoPlaceholder: "EB", bio: "Professor Elza Bontempi is an expert in materials science and environmental sustainability, specializing in waste management and circular economy solutions.", researchInterests: ["Materials Science", "Waste Management", "Circular Economy", "Environmental Sustainability"], collaborations: 4, links: { scholar: "https://scholar.google.com/citations?user=TfXpfVYAAAAJ", linkedin: "https://www.linkedin.com/in/elza-bontempi-869b53b1/", orcid: "https://orcid.org/0000-0003-1656-7506", researchgate: "https://www.researchgate.net/profile/Elza-Bontempi" } },
+      { id: "elza-bontempi", name: "Professor Elza Bontempi", title: "Full Professor of Chemistry", institution: "Department of Industrial Engineering, University of Brescia, Italy", email: "elza.bontempi@unibs.it", photo: "images/elza.png", photoPlaceholder: "EB", bio: "Professor Elza Bontempi is an expert in materials science and environmental sustainability, specializing in waste management and circular economy solutions.", researchInterests: ["Materials Science", "Waste Management", "Circular Economy", "Environmental Sustainability"], collaborations: 4, links: { scholar: "https://scholar.google.com/citations?user=TfXpfVYAAAAJ", linkedin: "https://www.linkedin.com/in/elza-bontempi-869b53b1/", orcid: "https://orcid.org/0000-0003-1656-7506", researchgate: "https://www.researchgate.net/profile/Elza-Bontempi" } },
       { id: "sadiq-sait", name: "Professor Sadiq M. Sait", title: "Professor", institution: "Department of Computer Engineering, King Fahd University of Petroleum & Minerals, Saudi Arabia", email: "sadiq@kfupm.edu.sa", photo: "images/sadiq-sait.jpg", photoPlaceholder: "SS", bio: "Professor Sadiq M. Sait is a distinguished researcher with expertise in optimization algorithms and their applications in engineering and energy systems.", researchInterests: ["Optimization Algorithms", "Computer Engineering", "Energy Systems", "Sustainable Development"], collaborations: 18, links: { scholar: "https://scholar.google.com/citations?user=wHM8GRYAAAAJ", linkedin: "https://www.linkedin.com/in/sadikimsait/", orcid: "https://orcid.org/0000-0002-5728-2423", researchgate: "" } }
     ];
     
